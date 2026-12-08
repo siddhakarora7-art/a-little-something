@@ -92,15 +92,15 @@ button:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
 
 .line{margin:0 auto;max-width:21ch;text-align:center;font-weight:400;
   font-size:clamp(1.42rem,5.4vw,2.35rem);line-height:1.34;letter-spacing:.005em;color:var(--ink);text-shadow:var(--legible);text-wrap:balance;
-  transition:opacity 1.7s ease,filter 1.8s ease,transform 2s ease}
+  transition:opacity 1.1s ease,filter 1.1s ease,transform 1.2s ease}
 .line+.line{margin-top:.6em}
 .line .w{display:inline-block;opacity:0;filter:blur(9px);transform:translateY(.32em);
-  transition:opacity 1.6s ease var(--d),filter 1.9s ease var(--d),transform 2.1s cubic-bezier(.2,.75,.2,1) var(--d)}
+  transition:opacity 1.15s ease var(--d),filter 1.35s ease var(--d),transform 1.5s cubic-bezier(.2,.75,.2,1) var(--d)}
 .line.in .w{opacity:1;filter:none;transform:none}
 .line .w.em{font-style:italic;color:var(--gold-hi);text-shadow:var(--legible),0 0 18px rgba(240,210,150,.35)}
 .line.out{opacity:0;filter:blur(8px);transform:translateY(-12px)}
 .line.climax{font-style:italic;font-weight:300;font-size:clamp(1.85rem,7.6vw,3.3rem);max-width:15ch;line-height:1.22}
-.line.climax .w{transition:opacity 2.4s ease var(--d),filter 2.8s ease var(--d),transform 3.2s cubic-bezier(.2,.75,.2,1) var(--d)}
+.line.climax .w{transition:opacity 1.9s ease var(--d),filter 2.2s ease var(--d),transform 2.6s cubic-bezier(.2,.75,.2,1) var(--d)}
 .line.climax .w.em{color:#fbe8c4;text-shadow:var(--legible),0 0 26px rgba(245,212,160,.55)}
 .line.prompt{font-style:italic;font-size:clamp(1.25rem,4.9vw,1.75rem);max-width:19ch;margin-top:clamp(36px,7vh,64px);color:rgba(243,238,230,.88)}
 
@@ -143,7 +143,7 @@ button:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
   letter-spacing:.15em;padding-left:.15em;color:#fffaf1;line-height:1;
   text-shadow:0 0 18px rgba(255,236,205,.5),0 0 54px rgba(190,205,255,.3),0 0 2px rgba(255,255,255,.6)}
 .reveal .l{display:inline-block;opacity:0;filter:blur(20px);transform:scale(1.5) translateY(.06em);
-  transition:opacity 2.4s ease var(--d),filter 2.7s ease var(--d),transform 3.2s cubic-bezier(.16,.84,.24,1) var(--d)}
+  transition:opacity 2s ease var(--d),filter 2.3s ease var(--d),transform 2.8s cubic-bezier(.16,.84,.24,1) var(--d)}
 .reveal .sp{display:inline-block;width:.3em}
 .reveal.in .l{opacity:1;filter:none;transform:none}
 .reveal.lit .l{animation:glint 2.8s ease-in-out var(--g) 1}
@@ -287,7 +287,7 @@ button:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
 const CONFIG = {
   to:   '',   // her name, written on the letter inside the envelope. Leave '' for "for you".
   from: 'Siddhak', // your name, signed on the last screen.
-  pace: 1     // 1 ≈ 2 minutes, unhurried. 1.15 is slower still, 0.85 a little quicker.
+  pace: 0.9   // 0.9 ≈ 2 minutes to the question. 1.1 is slower and dreamier, 0.8 quicker still.
 };
 
 /* ---------- helpers ---------- */
@@ -345,7 +345,7 @@ const SP = { cool: sprite(200, 214, 255), white: sprite(240, 244, 255), warm: sp
 /* scene parameters ease toward their targets, so every change is a slow dissolve */
 const P   = { lanterns:0, fade:0, earth:1, moon:1, galaxy:0, dawn:0, swarm:0, glow:0, hearts:0, motes:1, spark:0 };
 const TG  = { lanterns:0, fade:1, earth:1, moon:1, galaxy:0, dawn:0, swarm:0, glow:0, hearts:0, motes:1, spark:0 };
-const TAU = { lanterns:3, fade:2.4, earth:3.4, moon:3, galaxy:3.6, dawn:7, swarm:2.2, glow:2.6, hearts:2.2, motes:3, spark:1.1 };
+const TAU = { lanterns:3, fade:2.4, earth:2.8, moon:2.6, galaxy:3, dawn:7, swarm:2.2, glow:2.6, hearts:2.2, motes:3, spark:1.1 };
 const scene = o => Object.assign(TG, o);
 
 function buildGradients(){
@@ -945,7 +945,7 @@ const announce = t => { live.textContent = t.replace(/\*/g, ''); };
 function makeLine(text, cls = ''){
   const p = document.createElement('p');
   p.className = 'line ' + cls;
-  const stag = cls.includes('climax') ? 260 : 120;
+  const stag = cls.includes('climax') ? 190 : 75;
   let n = 0;
   text.split(/(\*[^*]+\*)/).forEach(seg => {
     if (!seg) return;
@@ -962,7 +962,7 @@ function makeLine(text, cls = ''){
     });
   });
   p.setAttribute('aria-hidden', 'true');
-  p._in = (n - 1) * stag + (cls.includes('climax') ? 2800 : 1700);
+  p._in = (n - 1) * stag + (cls.includes('climax') ? 2100 : 1150);
   return p;
 }
 function makeAside(text){
@@ -981,7 +981,7 @@ function makeAside(text){
   p._in = (n - 1) * 70 + 900;
   return p;
 }
-const readTime = t => clamp(1300 + t.replace(/\*/g, '').length * 38, 2600, 5000) * CONFIG.pace;
+const readTime = t => clamp(800 + t.replace(/\*/g, '').length * 27, 1800, 3400) * CONFIG.pace;
 
 // show a stanza: each line arrives in turn, then they leave together
 async function stanza(run, lines, o = {}){
@@ -998,13 +998,13 @@ async function stanza(run, lines, o = {}){
     const a = makeAside(o.aside);
     stage.appendChild(a); els.push(a); announce(o.aside);
     await nextFrame(); a.classList.add('in');
-    await wait(run, a._in + clamp(1500 + o.aside.length * 38, 2600, 4600) * CONFIG.pace);
+    await wait(run, a._in + clamp(800 + o.aside.length * 26, 1700, 2900) * CONFIG.pace);
   }
   if (o.keep) return els;
   els.forEach(e => e.classList.add('out'));
-  await wait(run, 1800);
+  await wait(run, 1150);
   els.forEach(e => e.remove());
-  await wait(run, 700 * CONFIG.pace);
+  await wait(run, 200 * CONFIG.pace);
 }
 
 /* ---------- constellation progress ---------- */
@@ -1069,14 +1069,14 @@ async function showOpening(first){
       promptEl = makeLine("There's something I've been wanting to tell you...", 'prompt');
       opening.insertBefore(promptEl, openBtn);
     }
-    await wait(run, first ? 1500 : 500);
+    await wait(run, first ? 1200 : 400);
     opening.classList.add('env-in');
-    await wait(run, 1500);
+    await wait(run, 1200);
     promptEl.classList.add('in'); announce("There's something I've been wanting to tell you...");
-    await wait(run, 2300);
+    await wait(run, 1700);
     opening.classList.add('btn-in');
     if (!openAside){ openAside = makeAside('(yes, I made you a whole website. please act normal.)'); opening.appendChild(openAside); }
-    await wait(run, 1800);
+    await wait(run, 1400);
     openAside.classList.add('in');
     ready = true;
   } catch (e) { if (!(e instanceof Cancel)) console.error(e); }
@@ -1092,18 +1092,18 @@ function openLetter(){
     try {
       opening.classList.add('leaving');
       env.classList.add('opened');
-      await wait(run, 220); Music.bloom();
+      await wait(run, 200); Music.bloom();
       setProgress(0, 0);
-      await wait(run, 700); env.classList.add('flap-back');
-      await wait(run, 800); env.classList.add('letter-up');
-      await wait(run, 2400);
+      await wait(run, 600); env.classList.add('flap-back');
+      await wait(run, 600); env.classList.add('letter-up');
+      await wait(run, 1700);
       envWrap.classList.add('away');
-      await wait(run, 480);
+      await wait(run, 400);
       const bl = $('#bloom'); bl.classList.remove('flash'); void bl.offsetWidth; bl.classList.add('flash');
       const r = env.getBoundingClientRect();
       burst(r.left + r.width / 2, r.top + r.height * .3, 130, { speed: 95, w: r.width * .5 });
       setProgress(0, 1);
-      await wait(run, 1800);
+      await wait(run, 1300);
       opening.classList.add('gone');
       story();
     } catch (e) { if (!(e instanceof Cancel)) console.error(e); }
@@ -1120,7 +1120,7 @@ async function story(){
     setProgress(1, 0); Music.set('story');
     scene({ earth: 1, moon: 1, galaxy: 0, dawn: 0, swarm: 0, glow: 0, hearts: 1, motes: 1 });
     stage.className = 'stage';
-    await wait(run, 2200);
+    await wait(run, 1200);
     await stanza(run, ["I don't really know where to begin..."], { aside: '(I rewrote this part about 47 times.)' });
     setProgress(1, .33);
     await stanza(run, [
@@ -1137,10 +1137,10 @@ async function story(){
     scene({ hearts: .45, swarm: .95, motes: .55, earth: .62, moon: .12 });
     stage.classList.add('low');
     setSwarmMode('scatter', { dur: [.01, .01], delay: [0, 0] });
-    await wait(run, 1100);
-    setSwarmMode('heart', { dur: [3.6, 5.4], delay: [0, 2.2] });
+    await wait(run, 700);
+    setSwarmMode('heart', { dur: [2.8, 4.2], delay: [0, 1.5] });
     scene({ glow: 1 });
-    await wait(run, 6500);
+    await wait(run, 4200);
     await stanza(run, ["I don't know exactly when it happened."]);
     setProgress(2, .3);
     await stanza(run, [
@@ -1148,23 +1148,23 @@ async function story(){
       'You became someone *incredibly special* to me.'
     ], { aside: "(yes, I know the stars are being a bit dramatic. I asked them to.)" });
     setProgress(2, .65);
-    await wait(run, 2600);                       // let it breathe
+    await wait(run, 1800);                       // let it breathe
     await stanza(run, ["And honestly, I think I've *fallen for you.*"], { cls: 'climax', hold: 1.5 });
-    await wait(run, 1400);
+    await wait(run, 900);
     setProgress(2, 1);
 
     /* 4 · the confession */
     setProgress(3, 0); Music.set('cosmos');
     stage.classList.remove('low');
     scene({ earth: 0, moon: 0, galaxy: 1, glow: 0, motes: .25, swarm: .9 });
-    setSwarmMode('galaxy', { dur: [4, 6.5], delay: [0, 2] });
-    await wait(run, 5600);
+    setSwarmMode('galaxy', { dur: [3, 5], delay: [0, 1.5] });
+    await wait(run, 3800);
     await stanza(run, ["I'm not here to make some grand promises.", "I'm not expecting you to feel the same way."], { aside: "(okay, the website is a little grand. let's both ignore that.)" });
     setProgress(3, .4);
     await stanza(run, ["I just don't want to keep something this important hidden from you."], { hold: 1.1 });
     setProgress(3, .7);
     Music.set('hush');
-    await wait(run, 3200);
+    await wait(run, 2300);
     await reveal(run);
     await stanza(run, [], { aside: '(okay. I said it. breathing now.)' });
     setProgress(3, 1);
@@ -1173,7 +1173,7 @@ async function story(){
     setProgress(4, 0); Music.set('final');
     scene({ earth: 1, moon: .8, galaxy: 0, dawn: .45, swarm: .5, motes: .8, lanterns: .35 });
     setSwarmMode('scatter', { dur: [4, 6], delay: [0, 1.5] });
-    await wait(run, 4500);
+    await wait(run, 3000);
     await stanza(run, ["I don't know what the future holds.", "But I'd genuinely love the chance to make some beautiful memories with you."]);
     setProgress(4, .6);
     await stanza(run, ['Would you like to give us a chance?'], { keep: true, hold: .3, aside: "(take your time. I'll just be over here, pretending to be calm.)" });
@@ -1188,7 +1188,7 @@ async function reveal(run){
   wrap.setAttribute('aria-hidden', 'true');
   wrap.innerHTML = '<span class="halo"></span><span class="txt"></span><span class="flare"></span>';
   const txt = wrap.querySelector('.txt');
-  const delays = [0, 700, 900, 1100, 1300, 1950, 2150, 2350];
+  const delays = [0, 550, 700, 850, 1000, 1500, 1650, 1800];
   let k = 0;
   for (const ch of 'I LOVE YOU'){
     const s = document.createElement('span');
@@ -1206,16 +1206,16 @@ async function reveal(run){
   Music.bloom(); Music.set('cosmos');
   wrap.classList.add('in');
   P.spark = 1;
-  await wait(run, 2600);
+  await wait(run, 2000);
   wrap.classList.add('flare-on');
   const r = txt.getBoundingClientRect();
   burst(r.left + r.width / 2, r.top + r.height / 2, 150, { w: r.width, h: r.height * .6, speed: 46, up: 12, hearts: 18 });
   P.spark = 1;
-  await wait(run, 2200);
+  await wait(run, 1600);
   wrap.classList.add('lit');
-  await wait(run, 7000 * CONFIG.pace);
+  await wait(run, 4800 * CONFIG.pace);
   wrap.classList.add('out');
-  await wait(run, 1900);
+  await wait(run, 1500);
   wrap.remove();
 }
 
@@ -1254,7 +1254,7 @@ async function answer(kind){
     await wait(run, 1300);
     stage.innerHTML = '';
     stage.className = 'stage' + (kind === 'yes' ? ' low' : '');
-    await wait(run, kind === 'yes' ? 3600 : 1800);
+    await wait(run, kind === 'yes' ? 2400 : 1200);
     if (kind === 'yes'){
       await stanza(run, ['Wait... *really?*'], { cls: 'pop', aside: '(screenshotting this. for legal reasons.)' });
       await stanza(run, ['You have no idea how happy you just made me.'], { aside: "(I'm smiling like an idiot right now, just so you know.)" });
