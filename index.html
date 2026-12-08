@@ -74,6 +74,7 @@ button:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
 .env-letter .to{position:absolute;left:0;right:0;top:9%;text-align:center;font-family:var(--script);
   font-size:calc(var(--w)*.15);color:#2c3160;line-height:1;opacity:.9}
 .env-letter i{position:absolute;left:14%;right:14%;height:1px;background:rgba(60,70,120,.13)}
+.env-letter .doodle{position:absolute;right:16%;top:30%;width:13%;transform:rotate(12deg);opacity:.85}
 .env-letter i:nth-of-type(1){top:52%}.env-letter i:nth-of-type(2){top:64%;right:24%}.env-letter i:nth-of-type(3){top:76%;right:38%}
 .env-flap{position:absolute;left:0;top:0;width:100%;height:58.5%;z-index:4;transform-origin:50% 0;
   transition:transform 1.25s cubic-bezier(.55,.05,.25,1) .3s}
@@ -168,6 +169,8 @@ button:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
 .end-from{margin:1em 0 0;font-style:italic;font-weight:500;font-size:clamp(1.45rem,6vw,1.9rem);line-height:1.2;letter-spacing:.01em;color:var(--paper);text-shadow:var(--legible),0 0 20px rgba(246,239,226,.25)}
 .end-from:empty{display:none}
 .end-made{margin:.7em 0 0;font-style:italic;font-size:1.08rem;color:var(--ink-dim);letter-spacing:.01em}
+.end-made .mini{width:.85em;height:.85em;vertical-align:-.08em;margin-left:.15em}
+.end-ps{margin:1.4em 0 0;max-width:24ch;font-style:italic;font-size:1rem;color:rgba(223,230,255,.5)}
 .replay{margin-top:34px;padding:.6em 1.4em;border-radius:999px;font-style:italic;font-size:1.05rem;color:var(--moon);
   background:rgba(14,20,52,.35);border:1px solid rgba(223,230,255,.32);display:inline-flex;align-items:center;gap:.5em}
 .replay svg{width:1em;height:1em}
@@ -191,6 +194,9 @@ button:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
 .progress .st.now{opacity:1;animation:twinkle 2.4s ease-in-out infinite}
 .progress.complete .st{fill:var(--gold-hi);opacity:1}
 .progress.complete .ln{stroke:rgba(246,227,187,.7)}
+.progress .hz{fill:#f2c9b8;opacity:0;transition:opacity 2s ease 1s;filter:drop-shadow(0 0 4px rgba(242,201,184,.9))}
+.progress.complete .hz{opacity:1}
+.progress.complete .st:last-child{opacity:0}
 @keyframes twinkle{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.5);opacity:1}}
 .progress .glow{filter:drop-shadow(0 0 3px rgba(223,230,255,.9))}
 
@@ -223,18 +229,18 @@ button:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
       <div class="envelope" id="env" aria-hidden="true">
         <div class="env-glow"></div>
         <svg class="env-back" viewBox="0 0 300 192" preserveAspectRatio="none"><rect x=".5" y=".5" width="299" height="191" rx="5" fill="url(#gBack)" stroke="rgba(233,203,146,.3)"/></svg>
-        <div class="env-letter"><span class="to" id="letterTo">for you</span><i></i><i></i><i></i></div>
+        <div class="env-letter"><span class="to" id="letterTo">for you</span><svg class="doodle" viewBox="0 0 40 34" aria-hidden="true"><path d="M20 31C14 26 3 19 4 10.5 4.6 5.3 9.5 2.4 14 4.2c2.7 1.1 4.6 3.6 6 6.3 1.3-3 3.4-5.6 6.4-6.6 4.6-1.5 9.4 1.8 9.6 7 .3 8.5-10.6 15-16 20.1" fill="none" stroke="#b5636a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><i></i><i></i><i></i></div>
         <svg class="env-front" viewBox="0 0 300 192" preserveAspectRatio="none">
           <path d="M0 0 L150 104 L300 0 V187 Q300 192 295 192 H5 Q0 192 0 187 Z" fill="url(#gFront)"/>
           <path d="M1 191 L128 89 M299 191 L172 89" stroke="rgba(233,203,146,.12)" stroke-width="1" fill="none"/>
           <path d="M.5 1 L150 104 L299.5 1" stroke="rgba(233,203,146,.34)" stroke-width="1" fill="none"/>
         </svg>
         <div class="env-flap"><svg viewBox="0 0 300 112" preserveAspectRatio="none"><path d="M0 0 H300 L157 107 Q150 112 143 107 Z" fill="url(#gFlap)" stroke="rgba(233,203,146,.4)" stroke-width="1"/></svg></div>
-        <div class="env-seal"><svg viewBox="0 0 24 24"><path d="M12 2.5c.6 5 2.4 6.9 9.5 9.5-7.1 2.6-8.9 4.5-9.5 9.5-.6-5-2.4-6.9-9.5-9.5 7.1-2.6 8.9-4.5 9.5-9.5z" fill="#6b4c1f"/></svg></div>
+        <div class="env-seal"><svg viewBox="0 0 24 24"><path d="M12 20.3c-.3 0-.6-.1-.8-.3C6.4 16 3.2 13.1 3.2 9.4 3.2 6.6 5.3 4.6 7.9 4.6c1.6 0 3.1.8 4.1 2.1 1-1.3 2.5-2.1 4.1-2.1 2.6 0 4.7 2 4.7 4.8 0 3.7-3.2 6.6-8 10.6-.2.2-.5.3-.8.3z" fill="#6b4c1f"/></svg></div>
       </div>
     </div>
     <button class="open-btn" id="openBtn" type="button">Open this little surprise<span class="h" aria-hidden="true">&#9825;</span></button>
-    <p class="hint">best with sound on</p>
+    <p class="hint">best with sound on, and a little smile</p>
   </section>
 
   <div class="stage" id="stage"></div>
@@ -242,7 +248,8 @@ button:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
   <section class="endcard" id="endcard" aria-live="polite">
     <p class="end-title">Somewhere between hello and forever</p>
     <p class="end-from" id="endFrom"></p>
-    <p class="end-made">made with love, just for you</p>
+    <p class="end-made">made with love, just for you <svg class="mini" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3c-.3 0-.6-.1-.8-.3C6.4 16 3.2 13.1 3.2 9.4 3.2 6.6 5.3 4.6 7.9 4.6c1.6 0 3.1.8 4.1 2.1 1-1.3 2.5-2.1 4.1-2.1 2.6 0 4.7 2 4.7 4.8 0 3.7-3.2 6.6-8 10.6-.2.2-.5.3-.8.3z" fill="#f2c9b8"/></svg></p>
+    <p class="end-ps">P.S. I hope this made you smile, even a little.</p>
     <button class="replay" id="replay" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg>
       Read it again
@@ -306,7 +313,7 @@ const nextFrame = () => new Promise(r => requestAnimationFrame(() => requestAnim
    ================================================================== */
 const cv = $('#sky'), g = cv.getContext('2d');
 let W = 0, H = 0, DPR = 1, T = 0, rot = 0;
-let skyNight, skySpace, moonCv, moonR = 20, landCv, nebCv, mistCv;
+let skyNight, skySpace, moonCv, moonR = 20, landCv, nebCv, mistCv, us = { x: 0, y: 0 };
 
 function sprite(r, gg, b){
   const c = document.createElement('canvas'); c.width = c.height = 64;
@@ -419,6 +426,7 @@ function buildLand(){
   x.fillStyle = x.strokeStyle = '#03050c'; x.lineCap = 'round';
   const len = clamp(H * .038, 20, 40);
   drawTree(x, p[0], p[1] + 3, len * 1.25, -Math.PI / 2 + .04, len * .22, 8, mulberry32(11));
+  us = { x: p[0] + len * 2.4, y: p[1] - len * 1.3 };
   landCv = c;
 }
 
@@ -508,6 +516,11 @@ function burst(x, y, n, o = {}){
     const a = rand(Math.PI * 2), v = rand(.15, 1) * speed;
     sparks.push({ x: x + rand(-w / 2, w / 2), y: y + rand(-h / 2, h / 2), vx: Math.cos(a) * v, vy: Math.sin(a) * v - (o.up || 0),
       life: 0, max: rand(1.4, 3.2), size: rand(.6, 1.8), col: Math.random() < .3 ? 'white' : col });
+  }
+  for (let i = 0; i < (o.hearts || 0); i++){
+    const a = rand(Math.PI * 2), v = rand(.3, 1) * speed * .8;
+    sparks.push({ x: x + rand(-w / 2, w / 2), y: y + rand(-h / 2, h / 2), vx: Math.cos(a) * v, vy: Math.sin(a) * v - (o.up || 0) - 10,
+      life: 0, max: rand(2.2, 3.6), size: rand(5, 9), heart: true, rot: rand(-.4, .4) });
   }
 }
 
@@ -666,6 +679,17 @@ function render(dt){
     }
     g.globalAlpha = .13 * P.swarm; g.strokeStyle = 'rgb(255,232,206)'; g.lineWidth = .7; g.stroke();
   }
+  // two little lights by the tree, circling each other: us
+  if (P.earth > .05){
+    const cy = us.y + (1 - P.earth) * H * .45 + Math.sin(T * .5) * 5, cx = us.x + Math.sin(T * .31) * 9;
+    const a = T * .9, r = 7 + 2.5 * Math.sin(T * .6);
+    const pts = [[cx + Math.cos(a) * r, cy + Math.sin(a) * r * .55], [cx - Math.cos(a) * r, cy - Math.sin(a) * r * .55]];
+    pts.forEach(([x, y], i) => {
+      const al = P.earth * P.fade * (.6 + .3 * Math.sin(T * 2.1 + i * 2));
+      g.globalAlpha = al * .55; g.drawImage(SP.warm, x - 11, y - 11, 22, 22);
+      g.globalAlpha = al; g.drawImage(SP.white, x - 3.5, y - 3.5, 7, 7);
+    });
+  }
   // fireflies of light
   if (P.motes > .01){
     for (const m of motes){
@@ -684,28 +708,35 @@ function render(dt){
     if (p.life > p.max){ sparks.splice(i, 1); continue; }
     p.vx *= drag; p.vy = p.vy * drag - 7 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
     const a = Math.pow(1 - p.life / p.max, 1.4) * (.6 + .4 * Math.sin(p.life * 9 + i));
+    if (p.heart){
+      g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.globalAlpha = a;
+      g.drawImage(SP.rose, -p.size * 1.4, -p.size * 1.4, p.size * 2.8, p.size * 2.8);
+      heartPath(g, p.size); g.fillStyle = 'rgba(255,214,204,.85)'; g.fill(); g.restore();
+      continue;
+    }
     const s = p.size * 6; g.globalAlpha = a; g.drawImage(SP[p.col], p.x - s / 2, p.y - s / 2, s, s);
   }
   g.globalCompositeOperation = 'source-over';
   // drifting hearts, kept small, pale and few
   if (P.hearts > .3){
-    heartAcc += dt * .5 * P.hearts;
-    if (heartAcc > 1 && fhearts.length < 8){
+    heartAcc += dt * .7 * P.hearts;
+    if (heartAcc > 1 && fhearts.filter(h => !h.own).length < 10){
       heartAcc = 0;
-      fhearts.push({ x: rand(W * .08, W * .92), y: H * rand(.72, 1.02), s: rand(8, 15), vy: rand(10, 19), sw: rand(.5, 1.1), ph: rand(6.28), life: 0, max: rand(8, 12), rot: rand(-.3, .3) });
+      fhearts.push({ x: rand(W * .08, W * .92), y: H * rand(.72, 1.02), s: rand(8, 15), vy: rand(10, 19), sw: rand(.5, 1.1), ph: rand(6.28), life: 0, max: rand(8, 12), rot: rand(-.3, .3), rose: Math.random() < .4 });
     }
   }
   for (let i = fhearts.length - 1; i >= 0; i--){
     const h = fhearts[i]; h.life += dt; h.y -= h.vy * dt;
     if (h.life > h.max){ fhearts.splice(i, 1); continue; }
-    const a = Math.sin(Math.PI * h.life / h.max) * .55 * Math.max(P.hearts, .001);
-    const x = h.x + Math.sin(T * h.sw + h.ph) * 14;
+    const a = h.own ? Math.min(1, h.life * 6) * Math.pow(1 - h.life / h.max, 1.2) * .9
+                    : Math.sin(Math.PI * h.life / h.max) * .55 * Math.max(P.hearts, .001);
+    const x = h.x + Math.sin(T * h.sw + h.ph) * (h.amp || 14);
     g.save(); g.translate(x, h.y); g.rotate(h.rot + Math.sin(T * .8 + h.ph) * .15);
     g.globalCompositeOperation = 'lighter'; g.globalAlpha = a * .45;
     g.drawImage(SP.warm, -h.s * 1.6, -h.s * 1.6, h.s * 3.2, h.s * 3.2);
     g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
     heartPath(g, h.s);
-    g.fillStyle = `rgba(255,228,208,${a * .22})`; g.fill();
+    g.fillStyle = h.rose ? `rgba(240,186,182,${a * .5})` : `rgba(255,228,208,${a * .22})`; g.fill();
     g.strokeStyle = `rgba(255,234,216,${a * .8})`; g.lineWidth = .9; g.stroke();
     g.restore();
   }
@@ -910,7 +941,8 @@ const PS = [[8, 19], [44, 8], [80, 21], [116, 9], [148, 18]];
   let s = '<svg viewBox="0 0 156 30">';
   for (let i = 0; i < 4; i++){ const [a, b] = [PS[i], PS[i + 1]]; s += `<line class="ln-bg" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`; }
   for (let i = 0; i < 4; i++){ const [a, b] = [PS[i], PS[i + 1]]; const L = Math.hypot(b[0] - a[0], b[1] - a[1]); s += `<line class="ln" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke-dasharray="${L}" stroke-dashoffset="${L}" data-l="${L}"/>`; }
-  s += '<g class="glow">' + PS.map(star).join('') + '</g></svg>';
+  s += '<g class="glow">' + PS.map(star).join('') + '</g>';
+  s += `<path class="hz" transform="translate(${PS[4][0]} ${PS[4][1]}) scale(1.25)" d="M0 3.2C-.3 3-4.2.4-4.2-1.6-4.2-3-3.1-4-1.9-4-1-4-.4-3.5 0-2.8.4-3.5 1-4 1.9-4 3.1-4 4.2-3 4.2-1.6 4.2.4.3 3 0 3.2Z"/></svg>`;
   progress.innerHTML = s;
 })();
 function setProgress(i, f){
@@ -939,6 +971,17 @@ document.addEventListener('visibilitychange', () => {
   else if (begun){ Music.resume(); keepAwake(); }
 });
 
+
+// a tap anywhere lets a few tiny hearts float up from her fingertip
+function tapHearts(x, y){
+  if (fhearts.length > 60) return;
+  for (let i = 0; i < 5; i++){
+    fhearts.push({ x: x + rand(-12, 12), y: y + rand(-6, 6), s: rand(6, 11), vy: rand(30, 58), sw: rand(1.2, 2.2), ph: rand(6.28),
+      life: 0, max: rand(1.8, 2.8), rot: rand(-.4, .4), own: true, rose: Math.random() < .6, amp: rand(4, 10) });
+  }
+  burst(x, y, 6, { speed: 30 });
+}
+document.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; tapHearts(e.clientX, e.clientY); });
 
 /* ---------- scene 1: the envelope ---------- */
 let ready = false, promptEl = null;
@@ -1014,7 +1057,7 @@ async function story(){
 
     /* 3 · the heart of the message */
     setProgress(2, 0); Music.set('heart');
-    scene({ hearts: 0, swarm: .95, motes: .55, earth: .62, moon: .12 });
+    scene({ hearts: .45, swarm: .95, motes: .55, earth: .62, moon: .12 });
     stage.classList.add('low');
     setSwarmMode('scatter', { dur: [.01, .01], delay: [0, 0] });
     await wait(run, 1100);
@@ -1088,7 +1131,7 @@ async function reveal(run){
   await wait(run, 2600);
   wrap.classList.add('flare-on');
   const r = txt.getBoundingClientRect();
-  burst(r.left + r.width / 2, r.top + r.height / 2, 150, { w: r.width, h: r.height * .6, speed: 46, up: 12 });
+  burst(r.left + r.width / 2, r.top + r.height / 2, 150, { w: r.width, h: r.height * .6, speed: 46, up: 12, hearts: 18 });
   P.spark = 1;
   await wait(run, 2200);
   wrap.classList.add('lit');
@@ -1120,7 +1163,9 @@ async function answer(kind){
       Music.set('yes'); Music.bloom();
       scene({ earth: .7, moon: .15, dawn: 1, swarm: 1, glow: 1, hearts: .5, motes: 1 });
       setSwarmMode('heart', { dur: [2.2, 3.6], delay: [0, 1] });
-      const hg = heartGeo(); burst(hg.x, hg.y, 110, { speed: 80, w: hg.u * 20 });
+      const hg = heartGeo(); burst(hg.x, hg.y, 110, { speed: 80, w: hg.u * 20, hearts: 14 });
+      for (let i = 0; i < 26; i++) fhearts.push({ x: rand(W * .05, W * .95), y: H * rand(.9, 1.25), s: rand(7, 14), vy: rand(26, 50), sw: rand(.6, 1.3), ph: rand(6.28),
+        life: 0, max: rand(7, 11), rot: rand(-.3, .3), own: true, rose: Math.random() < .55 });
       P.spark = 1;
     } else {
       Music.set('time');
@@ -1132,11 +1177,13 @@ async function answer(kind){
     stage.className = 'stage' + (kind === 'yes' ? ' low' : '');
     await wait(run, kind === 'yes' ? 3600 : 1800);
     if (kind === 'yes'){
-      await stanza(run, ['You have no idea how happy you just made me.']);
+      await stanza(run, ['Wait... *really?*']);
+      await stanza(run, ['You have no idea how happy you just made me.', "(I'm smiling like an idiot right now, just so you know.)"]);
       await stanza(run, ["Thank you for giving *us* a chance.", "Let's make some beautiful memories, one little moment at a time."], { hold: 1.2 });
     } else {
       await stanza(run, ['Of course. Take all the time you need.']);
-      await stanza(run, ["There's no rush, no pressure, and no wrong answer.", "Whatever you decide, I'm really glad I told you, and even more glad you're in my life."], { hold: 1.2 });
+      await stanza(run, ["There's no rush, no pressure, and no wrong answer.", "Whatever you decide, I'm really glad I told you, and even more glad you're in my life."]);
+      await stanza(run, ['Thank you for reading all of this. It means more than you know.'], { hold: 1.2 });
     }
     endcard.classList.toggle('low', kind === 'yes');
     endcard.classList.add('in');
