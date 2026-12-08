@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b1e'/%3E%3Cpath d='M32 10 C34 26 38 30 54 32 C38 34 34 38 32 54 C30 38 26 34 10 32 C26 30 30 26 32 10Z' fill='%23e9cb92'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Mrs+Saint+Delafield&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --midnight:#050816;
@@ -56,7 +56,7 @@ button:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
 .env-wrap{--w:min(66vw,290px);width:var(--w);height:calc(var(--w)*.64);position:relative;
   opacity:0;transform:translateY(26px) scale(.94);filter:blur(8px);
   transition:opacity 2.2s ease,transform 2.6s cubic-bezier(.2,.8,.2,1),filter 2.2s ease}
-.opening.env-in .env-wrap{opacity:1;transform:none;filter:blur(0)}
+.opening.env-in .env-wrap{opacity:1;transform:none;filter:none}
 .opening .env-wrap.away{opacity:0;transform:scale(2.5) translateY(4%);filter:blur(12px);
   transition:transform 2.4s cubic-bezier(.6,0,.2,1),opacity 1.5s ease .55s,filter 1.8s ease .35s}
 .envelope{position:absolute;inset:0;perspective:900px;animation:float 6.5s ease-in-out infinite;cursor:pointer;outline:none}
@@ -96,7 +96,7 @@ button:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
 .line+.line{margin-top:.6em}
 .line .w{display:inline-block;opacity:0;filter:blur(9px);transform:translateY(.32em);
   transition:opacity 1.6s ease var(--d),filter 1.9s ease var(--d),transform 2.1s cubic-bezier(.2,.75,.2,1) var(--d)}
-.line.in .w{opacity:1;filter:blur(0);transform:none}
+.line.in .w{opacity:1;filter:none;transform:none}
 .line .w.em{font-style:italic;color:var(--gold-hi);text-shadow:var(--legible),0 0 18px rgba(240,210,150,.35)}
 .line.out{opacity:0;filter:blur(8px);transform:translateY(-12px)}
 .line.climax{font-style:italic;font-weight:300;font-size:clamp(1.85rem,7.6vw,3.3rem);max-width:15ch;line-height:1.22}
@@ -110,7 +110,21 @@ button:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
   box-shadow:0 0 26px rgba(233,203,146,.16),inset 0 0 18px rgba(233,203,146,.07);
   opacity:0;transform:translateY(10px);pointer-events:none;
   transition:opacity 1.6s ease,transform 1.6s ease,box-shadow .5s ease,background .5s ease}
-.open-btn .h{display:inline-block;margin-left:.25em;font-style:normal}
+.open-btn .h{display:inline-block;margin-left:.25em;font-style:normal;animation:beat 1.5s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.28)}24%{transform:scale(1)}36%{transform:scale(1.16)}50%{transform:scale(1)}}
+.opening.btn-in:not(.leaving) .envelope{animation:float 6.5s ease-in-out infinite,nudge 5.5s ease-in-out 2s infinite}
+@keyframes nudge{0%,84%,100%{rotate:0deg}87%{rotate:-3.5deg}90%{rotate:3deg}93%{rotate:-2deg}96%{rotate:1deg}}
+.aside{margin:1.05em auto 0;max-width:25ch;text-align:center;font-family:'Caveat','Bradley Hand','Segoe Print',cursive;font-weight:600;
+  font-size:clamp(1.22rem,4.9vw,1.55rem);line-height:1.18;color:var(--gold);transform:rotate(-2.4deg);text-shadow:var(--legible);text-wrap:balance;
+  transition:opacity 1.2s ease,filter 1.2s ease,transform 1.2s ease}
+.aside .aw{display:inline-block;opacity:0;transform:translateY(5px) rotate(-7deg) scale(.85);filter:blur(3px);
+  transition:opacity .5s ease var(--d),transform .7s cubic-bezier(.3,1.6,.5,1) var(--d),filter .5s ease var(--d)}
+.aside.in .aw{opacity:1;transform:none;filter:none}
+.aside.out{opacity:0;filter:blur(6px);transform:rotate(-2.4deg) translateY(-10px)}
+.opening .aside{margin-top:18px;font-size:clamp(1.1rem,4.4vw,1.35rem);color:rgba(233,203,146,.85)}
+.opening.leaving .aside{opacity:0;transition:opacity .7s ease}
+.line.pop .w{transform:translateY(.2em) scale(.4)}
+.line.pop.in .w{transform:none;transition-timing-function:ease,ease,cubic-bezier(.3,1.7,.45,1)}
 .opening.btn-in .open-btn{opacity:1;transform:none;pointer-events:auto;animation:breathe 3.6s ease-in-out 1.6s infinite}
 .open-btn:hover{background:rgba(30,38,86,.5)}
 @keyframes breathe{0%,100%{box-shadow:0 0 22px rgba(233,203,146,.14),inset 0 0 16px rgba(233,203,146,.06)}50%{box-shadow:0 0 38px rgba(233,203,146,.3),inset 0 0 22px rgba(233,203,146,.12)}}
@@ -121,7 +135,7 @@ button:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
 /* ---------- story stage ---------- */
 .stage{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:0 22px;pointer-events:none;transition:padding-top 2.2s cubic-bezier(.4,0,.2,1)}
-.stage.low{padding-top:38vh}
+.stage.low{padding-top:31vh}
 
 .reveal{position:relative;display:flex;justify-content:center;align-items:center;width:100%;
   transition:opacity 1.8s ease,filter 1.8s ease,transform 2s ease}
@@ -131,7 +145,7 @@ button:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
 .reveal .l{display:inline-block;opacity:0;filter:blur(20px);transform:scale(1.5) translateY(.06em);
   transition:opacity 2.4s ease var(--d),filter 2.7s ease var(--d),transform 3.2s cubic-bezier(.16,.84,.24,1) var(--d)}
 .reveal .sp{display:inline-block;width:.3em}
-.reveal.in .l{opacity:1;filter:blur(0);transform:none}
+.reveal.in .l{opacity:1;filter:none;transform:none}
 .reveal.lit .l{animation:glint 2.8s ease-in-out var(--g) 1}
 @keyframes glint{0%,100%{text-shadow:0 0 18px rgba(255,236,205,.5),0 0 54px rgba(190,205,255,.3)}
   35%{text-shadow:0 0 10px #fff,0 0 34px rgba(255,232,190,.95),0 0 90px rgba(255,210,160,.6)}}
@@ -164,6 +178,8 @@ button:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
   padding:0 24px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 2.6s ease,visibility 0s linear 2.6s}
 .endcard.in{opacity:1;visibility:visible;pointer-events:auto;transition:opacity 2.6s ease}
 .endcard.low{padding-top:34vh}
+.endcard.in .end-title{animation:write 3.4s cubic-bezier(.45,.1,.3,1) both}
+@keyframes write{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -5% -20% 0)}}
 .end-title{margin:0;font-family:var(--script);font-weight:400;font-size:clamp(2.5rem,11.5vw,4.6rem);line-height:1.15;max-width:12ch;
   color:var(--gold-hi);text-shadow:var(--legible),0 0 26px rgba(240,210,150,.3)}
 .end-from{margin:1em 0 0;font-style:italic;font-weight:500;font-size:clamp(1.45rem,6vw,1.9rem);line-height:1.2;letter-spacing:.01em;color:var(--paper);text-shadow:var(--legible),0 0 20px rgba(246,239,226,.25)}
@@ -249,7 +265,7 @@ button:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
     <p class="end-title">Somewhere between hello and forever</p>
     <p class="end-from" id="endFrom"></p>
     <p class="end-made">made with love, just for you <svg class="mini" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3c-.3 0-.6-.1-.8-.3C6.4 16 3.2 13.1 3.2 9.4 3.2 6.6 5.3 4.6 7.9 4.6c1.6 0 3.1.8 4.1 2.1 1-1.3 2.5-2.1 4.1-2.1 2.6 0 4.7 2 4.7 4.8 0 3.7-3.2 6.6-8 10.6-.2.2-.5.3-.8.3z" fill="#f2c9b8"/></svg></p>
-    <p class="end-ps">P.S. I hope this made you smile, even a little.</p>
+    <p class="end-ps">P.S. I hope this made you smile, even a little.<br>P.P.S. Yes, I coded this. No, I will not stop bringing it up.</p>
     <button class="replay" id="replay" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg>
       Read it again
@@ -327,9 +343,9 @@ function sprite(r, gg, b){
 const SP = { cool: sprite(200, 214, 255), white: sprite(240, 244, 255), warm: sprite(255, 222, 172), rose: sprite(244, 190, 178) };
 
 /* scene parameters ease toward their targets, so every change is a slow dissolve */
-const P   = { fade:0, earth:1, moon:1, galaxy:0, dawn:0, swarm:0, glow:0, hearts:0, motes:1, spark:0 };
-const TG  = { fade:1, earth:1, moon:1, galaxy:0, dawn:0, swarm:0, glow:0, hearts:0, motes:1, spark:0 };
-const TAU = { fade:2.4, earth:3.4, moon:3, galaxy:3.6, dawn:7, swarm:2.2, glow:2.6, hearts:2.2, motes:3, spark:1.1 };
+const P   = { lanterns:0, fade:0, earth:1, moon:1, galaxy:0, dawn:0, swarm:0, glow:0, hearts:0, motes:1, spark:0 };
+const TG  = { lanterns:0, fade:1, earth:1, moon:1, galaxy:0, dawn:0, swarm:0, glow:0, hearts:0, motes:1, spark:0 };
+const TAU = { lanterns:3, fade:2.4, earth:3.4, moon:3, galaxy:3.6, dawn:7, swarm:2.2, glow:2.6, hearts:2.2, motes:3, spark:1.1 };
 const scene = o => Object.assign(TG, o);
 
 function buildGradients(){
@@ -458,7 +474,7 @@ function buildMist(){
 }
 
 /* ---------- stars, motes, hearts, the swarm ---------- */
-let stars = [], motes = [], swarm = [], fhearts = [], sparks = [], shoots = [];
+let stars = [], motes = [], swarm = [], fhearts = [], sparks = [], shoots = [], lanterns = [], lanAcc = 0;
 let swarmMode = 'scatter', heartAcc = 0, nextShoot = 7;
 
 function buildStars(){
@@ -496,7 +512,7 @@ function setSwarmMode(m, o = {}){
   swarmMode = m;
   for (const p of swarm){ p.fx = p.x; p.fy = p.y; p.t0 = T + rand(del[0], del[1]); p.d = rand(dur[0], dur[1]); p.bx = rand(-1, 1); p.by = rand(-1, 1); }
 }
-const heartGeo  = () => ({ x: W / 2, y: H * (H > W ? .27 : .29), u: Math.min(W * .3, H * .155) / 16 });
+const heartGeo  = () => ({ x: W / 2, y: H * (H > W ? .245 : .27), u: Math.min(W * .27, H * .14) / 16 });
 const galaxyGeo = () => ({ x: W / 2, y: H * .44, R: Math.min(W * .62, H * .5) });
 
 function swarmTarget(p, hg, gg, beat){
@@ -638,6 +654,31 @@ function render(dt){
       g.globalAlpha = P.earth * P.fade * .9; g.drawImage(mistCv, x, y, mw, mh);
     }
   }
+  // sky lanterns drifting up from the hills
+  if (P.lanterns > .02){
+    lanAcc += dt * 1.3 * P.lanterns;
+    if (lanAcc > 1 && lanterns.length < 34){
+      lanAcc = 0;
+      const z = rand(.4, 1);
+      lanterns.push({ x: rand(W * .05, W * .95), y: H * rand(1.02, 1.1), z, vy: rand(16, 28) * z, sw: rand(.4, .9), ph: rand(6.28), life: 0 });
+    }
+  }
+  for (let i = lanterns.length - 1; i >= 0; i--){
+    const l = lanterns[i]; l.life += dt; l.y -= l.vy * dt;
+    if (l.y < -40){ lanterns.splice(i, 1); continue; }
+    const x = l.x + Math.sin(T * l.sw + l.ph) * 10 * l.z, y = l.y, s = 7 + 10 * l.z;
+    const top = l.y < H * .25 ? Math.max(0, (l.y + 40) / (H * .25 + 40)) : 1;
+    const a = Math.min(1, l.life / 2.5) * (.5 + .5 * l.z) * top, fl = .85 + .15 * Math.sin(T * 7 + l.ph * 3);
+    g.globalCompositeOperation = 'lighter'; g.globalAlpha = a * .6 * fl;
+    g.drawImage(SP.warm, x - s * 2.4, y - s * 2.3, s * 4.8, s * 4.8);
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = a;
+    g.beginPath();
+    g.moveTo(x - s * .38, y - s * .55); g.quadraticCurveTo(x, y - s * .72, x + s * .38, y - s * .55);
+    g.lineTo(x + s * .27, y + s * .5); g.quadraticCurveTo(x, y + s * .6, x - s * .27, y + s * .5); g.closePath();
+    const lg = g.createLinearGradient(0, y - s * .6, 0, y + s * .55);
+    lg.addColorStop(0, 'rgba(240,150,90,.95)'); lg.addColorStop(.65, 'rgba(255,208,140,1)'); lg.addColorStop(1, 'rgba(255,240,205,1)');
+    g.fillStyle = lg; g.fill();
+  }
 
   g.globalCompositeOperation = 'lighter';
   // heartbeat: a soft lub-dub
@@ -651,6 +692,17 @@ function render(dt){
     gr.addColorStop(.45, `rgba(190,150,180,${.06 * P.glow})`);
     gr.addColorStop(1, 'rgba(0,0,0,0)');
     g.globalAlpha = 1; g.fillStyle = gr; g.fillRect(hg.x - rad, hg.y - rad, rad * 2, rad * 2);
+    // every heartbeat sends a soft heart-shaped ripple outwards
+    if (swarmMode === 'heart'){
+      const S = hg.u * 34;
+      for (const off of [0, .5]){
+        const k = ((ph / 1.25) + off) % 1, sc = 1.05 + k * .85;
+        g.save(); g.translate(hg.x, hg.y + .13 * S * sc);
+        heartPath(g, S * sc);
+        g.globalAlpha = (1 - k) * .2 * P.glow; g.strokeStyle = 'rgb(246,200,186)'; g.lineWidth = 1.1; g.stroke();
+        g.restore();
+      }
+    }
   }
   // the swarm: stars that become a heart, then a galaxy
   if (P.swarm > .01){
@@ -913,6 +965,22 @@ function makeLine(text, cls = ''){
   p._in = (n - 1) * stag + (cls.includes('climax') ? 2800 : 1700);
   return p;
 }
+function makeAside(text){
+  const p = document.createElement('p');
+  p.className = 'aside';
+  let n = 0;
+  text.split(/(\s+)/).forEach(tok => {
+    if (!tok) return;
+    if (/^\s+$/.test(tok)){ p.appendChild(document.createTextNode(' ')); return; }
+    const s = document.createElement('span');
+    s.className = 'aw'; s.textContent = tok;
+    s.style.setProperty('--d', (n++ * 70) + 'ms');
+    p.appendChild(s);
+  });
+  p.setAttribute('aria-hidden', 'true');
+  p._in = (n - 1) * 70 + 900;
+  return p;
+}
 const readTime = t => clamp(1300 + t.replace(/\*/g, '').length * 38, 2600, 5000) * CONFIG.pace;
 
 // show a stanza: each line arrives in turn, then they leave together
@@ -924,7 +992,13 @@ async function stanza(run, lines, o = {}){
     await nextFrame(); el.classList.add('in');
     await wait(run, el._in);
     const last = i === lines.length - 1;
-    await holdFor(run, readTime(lines[i]) * (last ? (o.hold || 1) : .7));
+    await holdFor(run, readTime(lines[i]) * (last ? (o.hold || 1) * (o.aside ? .55 : 1) : .7));
+  }
+  if (o.aside){
+    const a = makeAside(o.aside);
+    stage.appendChild(a); els.push(a); announce(o.aside);
+    await nextFrame(); a.classList.add('in');
+    await wait(run, a._in + clamp(1500 + o.aside.length * 38, 2600, 4600) * CONFIG.pace);
   }
   if (o.keep) return els;
   els.forEach(e => e.classList.add('out'));
@@ -984,7 +1058,7 @@ function tapHearts(x, y){
 document.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; tapHearts(e.clientX, e.clientY); });
 
 /* ---------- scene 1: the envelope ---------- */
-let ready = false, promptEl = null;
+let ready = false, promptEl = null, openAside = null;
 if (CONFIG.to) $('#letterTo').textContent = 'for ' + CONFIG.to;
 $('#endFrom').textContent = CONFIG.from ? '— from ' + CONFIG.from : '';
 
@@ -1001,6 +1075,9 @@ async function showOpening(first){
     promptEl.classList.add('in'); announce("There's something I've been wanting to tell you...");
     await wait(run, 2300);
     opening.classList.add('btn-in');
+    if (!openAside){ openAside = makeAside('(yes, I made you a whole website. please act normal.)'); opening.appendChild(openAside); }
+    await wait(run, 1800);
+    openAside.classList.add('in');
     ready = true;
   } catch (e) { if (!(e instanceof Cancel)) console.error(e); }
 }
@@ -1044,15 +1121,15 @@ async function story(){
     scene({ earth: 1, moon: 1, galaxy: 0, dawn: 0, swarm: 0, glow: 0, hearts: 1, motes: 1 });
     stage.className = 'stage';
     await wait(run, 2200);
-    await stanza(run, ["I don't really know where to begin..."]);
+    await stanza(run, ["I don't really know where to begin..."], { aside: '(I rewrote this part about 47 times.)' });
     setProgress(1, .33);
     await stanza(run, [
       'Maybe it was one conversation.',
       'Maybe it was one laugh.',
       "Or maybe it was all those little moments that I didn't realise were becoming *special*."
-    ]);
+    ], { aside: '(probably one of my terrible jokes. you laughed anyway. big mistake.)' });
     setProgress(1, .66);
-    await stanza(run, ['Somewhere along the way, talking to *you* became something I started looking forward to.'], { hold: 1.15 });
+    await stanza(run, ['Somewhere along the way, talking to *you* became something I started looking forward to.'], { hold: 1.15, aside: '(checking my phone every five minutes is a totally normal hobby, right?)' });
     setProgress(1, 1);
 
     /* 3 · the heart of the message */
@@ -1069,7 +1146,7 @@ async function story(){
     await stanza(run, [
       'But I know that somewhere between our conversations, our laughs, and all those little moments...',
       'You became someone *incredibly special* to me.'
-    ]);
+    ], { aside: "(yes, I know the stars are being a bit dramatic. I asked them to.)" });
     setProgress(2, .65);
     await wait(run, 2600);                       // let it breathe
     await stanza(run, ["And honestly, I think I've *fallen for you.*"], { cls: 'climax', hold: 1.5 });
@@ -1082,23 +1159,24 @@ async function story(){
     scene({ earth: 0, moon: 0, galaxy: 1, glow: 0, motes: .25, swarm: .9 });
     setSwarmMode('galaxy', { dur: [4, 6.5], delay: [0, 2] });
     await wait(run, 5600);
-    await stanza(run, ["I'm not here to make some grand promises.", "I'm not expecting you to feel the same way."]);
+    await stanza(run, ["I'm not here to make some grand promises.", "I'm not expecting you to feel the same way."], { aside: "(okay, the website is a little grand. let's both ignore that.)" });
     setProgress(3, .4);
     await stanza(run, ["I just don't want to keep something this important hidden from you."], { hold: 1.1 });
     setProgress(3, .7);
     Music.set('hush');
     await wait(run, 3200);
     await reveal(run);
+    await stanza(run, [], { aside: '(okay. I said it. breathing now.)' });
     setProgress(3, 1);
 
     /* 5 · the final scene */
     setProgress(4, 0); Music.set('final');
-    scene({ earth: 1, moon: .8, galaxy: 0, dawn: .45, swarm: .5, motes: .8 });
+    scene({ earth: 1, moon: .8, galaxy: 0, dawn: .45, swarm: .5, motes: .8, lanterns: .35 });
     setSwarmMode('scatter', { dur: [4, 6], delay: [0, 1.5] });
     await wait(run, 4500);
     await stanza(run, ["I don't know what the future holds.", "But I'd genuinely love the chance to make some beautiful memories with you."]);
     setProgress(4, .6);
-    await stanza(run, ['Would you like to give us a chance?'], { keep: true, hold: .3 });
+    await stanza(run, ['Would you like to give us a chance?'], { keep: true, hold: .3, aside: "(take your time. I'll just be over here, pretending to be calm.)" });
     await wait(run, 600);
     showChoices();
   } catch (e) { if (!(e instanceof Cancel)) console.error(e); }
@@ -1158,10 +1236,11 @@ async function answer(kind){
   answered = true;
   const run = ++RUN;
   try {
-    stage.querySelectorAll('.line, .choices').forEach(e => e.classList.add('out'));
+    stage.querySelectorAll('.line, .choices, .aside').forEach(e => e.classList.add('out'));
     if (kind === 'yes'){
       Music.set('yes'); Music.bloom();
-      scene({ earth: .7, moon: .15, dawn: 1, swarm: 1, glow: 1, hearts: .5, motes: 1 });
+      scene({ earth: .7, moon: .15, dawn: 1, swarm: 1, glow: 1, hearts: .5, motes: 1, lanterns: 1 });
+      [900, 2300, 3700, 5100].forEach(d => setTimeout(() => burst(rand(W * .18, W * .82), rand(H * .1, H * .42), 46, { speed: 75, hearts: 9 }), d));
       setSwarmMode('heart', { dur: [2.2, 3.6], delay: [0, 1] });
       const hg = heartGeo(); burst(hg.x, hg.y, 110, { speed: 80, w: hg.u * 20, hearts: 14 });
       for (let i = 0; i < 26; i++) fhearts.push({ x: rand(W * .05, W * .95), y: H * rand(.9, 1.25), s: rand(7, 14), vy: rand(26, 50), sw: rand(.6, 1.3), ph: rand(6.28),
@@ -1169,7 +1248,7 @@ async function answer(kind){
       P.spark = 1;
     } else {
       Music.set('time');
-      scene({ dawn: .6, swarm: .35, glow: 0, hearts: 0, motes: .85 });
+      scene({ dawn: .6, swarm: .35, glow: 0, hearts: 0, motes: .85, lanterns: .25 });
     }
     progress.classList.add('complete'); setProgress(5, 0);
     await wait(run, 1300);
@@ -1177,12 +1256,12 @@ async function answer(kind){
     stage.className = 'stage' + (kind === 'yes' ? ' low' : '');
     await wait(run, kind === 'yes' ? 3600 : 1800);
     if (kind === 'yes'){
-      await stanza(run, ['Wait... *really?*']);
-      await stanza(run, ['You have no idea how happy you just made me.', "(I'm smiling like an idiot right now, just so you know.)"]);
+      await stanza(run, ['Wait... *really?*'], { cls: 'pop', aside: '(screenshotting this. for legal reasons.)' });
+      await stanza(run, ['You have no idea how happy you just made me.'], { aside: "(I'm smiling like an idiot right now, just so you know.)" });
       await stanza(run, ["Thank you for giving *us* a chance.", "Let's make some beautiful memories, one little moment at a time."], { hold: 1.2 });
     } else {
       await stanza(run, ['Of course. Take all the time you need.']);
-      await stanza(run, ["There's no rush, no pressure, and no wrong answer.", "Whatever you decide, I'm really glad I told you, and even more glad you're in my life."]);
+      await stanza(run, ["There's no rush, no pressure, and no wrong answer.", "Whatever you decide, I'm really glad I told you, and even more glad you're in my life."], { aside: '(seriously. the memes will keep coming either way.)' });
       await stanza(run, ['Thank you for reading all of this. It means more than you know.'], { hold: 1.2 });
     }
     endcard.classList.toggle('low', kind === 'yes');
@@ -1196,7 +1275,7 @@ $('#replay').addEventListener('click', () => {
   endcard.classList.remove('in');
   stage.innerHTML = ''; stage.className = 'stage';
   resetProgress();
-  scene({ earth: 1, moon: 1, galaxy: 0, dawn: 0, swarm: 0, glow: 0, hearts: 0, motes: 1 });
+  scene({ earth: 1, moon: 1, galaxy: 0, dawn: 0, swarm: 0, glow: 0, hearts: 0, motes: 1, lanterns: 0 });
   setSwarmMode('scatter', { dur: [2, 3], delay: [0, .5] });
   Music.set('intro');
   opening.classList.add('noanim');
@@ -1204,6 +1283,7 @@ $('#replay').addEventListener('click', () => {
   env.classList.remove('opened', 'flap-back', 'letter-up');
   envWrap.classList.remove('away');
   promptEl.classList.remove('in');
+  if (openAside) openAside.classList.remove('in');
   void opening.offsetWidth;
   opening.classList.remove('noanim');
   showOpening(false);
